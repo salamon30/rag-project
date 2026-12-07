@@ -23,3 +23,27 @@ jobs:
         run: ruff check .
       - name: Tests (offline fakes, no API key or model downloads)
         run: pytest -q
+
+  docker:
+    # Builds the demo image (papers, index and reranker baked in) and checks the app starts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: rag-demo:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Start container and wait for the health check
+        run: |
+          docker run -d --name rag-demo -p 7860:7860 rag-demo:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:7860/_stcore/health; then echo; echo "App is up"; exit 0; fi
+            sleep 2
+          done
+          docker logs rag-demo
+          exit 1
