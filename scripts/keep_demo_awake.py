@@ -17,7 +17,9 @@ from playwright.sync_api import sync_playwright
 URL = os.getenv("DEMO_URL", "https://medical-ai-papers.streamlit.app/")
 WAKE_BUTTON = "Yes, get this app back up"
 APP_TEXT = "Your question"  # label of the app's input box, only there once it runs
-TIMEOUT_MS = 240_000  # a cold start loads the models and can take a few minutes
+# A cold start installs packages and loads the models. Usually 2-3 minutes,
+# but one wake-up on 2026-12-09 took longer than 4, so allow 8.
+TIMEOUT_MS = 480_000
 
 
 def main() -> int:

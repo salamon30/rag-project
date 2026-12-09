@@ -1,0 +1,12 @@
+# `docker compose up --build` builds the image (papers, index and reranker
+# baked in) and serves the Streamlit demo at http://localhost:7860.
+services:
+  app:
+    build: .
+    image: rag-demo
+    ports:
+      - "7860:7860"
+    env_file:
+      - path: .env        # NVIDIA_API_KEY; copy .env.example to .env
+        required: false   # the UI still starts without it, answers need it
+    restart: unless-stopped

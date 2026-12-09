@@ -233,6 +233,8 @@ docker build -t rag-demo .                         # downloads the papers and bu
 docker run -p 7860:7860 --env-file .env rag-demo   # web UI at localhost:7860
 ```
 
+Or both steps in one: `docker compose up --build` (same image and port, reads `.env`).
+
 The image uses CPU-only PyTorch (about 3.3 GB in total) and needs only `NVIDIA_API_KEY` at run time.
 
 ### Hosted demo
